@@ -25,11 +25,16 @@ jobs:
         working-directory: flask-app
         run: python -m pytest -v
 
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
       - name: Validate Helm chart
         run: helm lint flask-chart
 
   build:
-    needs: test
+    needs: [test, lint]
     runs-on: ubuntu-latest
     permissions:
       contents: read
