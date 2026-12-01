@@ -9,7 +9,7 @@ def index():
 
 @app.route("/health")
 def health():
-    return "ok\n"
+    return "ko\n"
 
 @app.route("/charge")
 def charge():
