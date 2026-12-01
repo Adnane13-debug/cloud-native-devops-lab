@@ -1,0 +1,6 @@
+apiVersion: v2
+name: flask-chart
+description: Application Flask du TP4
+type: application
+version: 0.1.0
+appVersion: "2.0"
