@@ -1,0 +1,18 @@
+replicaCount: 2
+image:
+  repository: compteur
+  tag: "1.0"
+redis:
+  storage: 1Gi
+ingress:
+  enabled: false
+  host: compteur.tp6.local
+hpa:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 6
+  cpuTarget: 50
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi

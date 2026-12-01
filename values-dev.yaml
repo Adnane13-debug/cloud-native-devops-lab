@@ -1,0 +1,6 @@
+replicaCount: 1
+ingress:
+  enabled: true
+  host: compteur-dev.tp6.local
+hpa:
+  enabled: false

@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: apps-host
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - flask.tp6.local
+        - compteur.tp6.local
+      secretName: tp6-tls
+  rules:
+    - host: flask.tp6.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: flask-svc
+                port:
+                  number: 80
+    - host: compteur.tp6.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: compteur-svc
+                port:
+                  number: 80

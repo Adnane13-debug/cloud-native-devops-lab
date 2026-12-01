@@ -1,0 +1,11 @@
+replicaCount: 3
+redis:
+  storage: 2Gi
+ingress:
+  enabled: true
+  host: compteur-prod.tp6.local
+hpa:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 6
+  cpuTarget: 50
